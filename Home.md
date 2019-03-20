@@ -8,3 +8,7 @@ Runtime实现页面跳转不需要#import "xxx.h",九宫格菜单可配置
 github地址：https://github.com/wanggang1128/WGPushControllerKit
 
 [简书](http://www.jianshu.com/p/3546964996ff)
+
+[iOS 多线程：『NSOperation、NSOperationQueue』详尽总结](https://www.jianshu.com/p/4b1d77054b35)
+
+[iOS 多线程：『RunLoop』详尽总结](https://www.jianshu.com/p/d260d18dd551)
