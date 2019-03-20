@@ -1,8 +1,8 @@
 信号量机制是多线程通信中的比较重要的一部分，对于NSOperation可以设置并发数，但是对于GCD就不能设置并发数了，那么就只能靠信号量机制了
 
-[1. ios并发机制（一） —— GCD中的信号量及几个重要函数](https://www.jianshu.com/p/05be855d654d)/
-[2.ios并发机制（二） —— NSOperation实现多并发之创建任务](https://www.jianshu.com/p/6da05c158c51)/
-[3.ios并发机制（三） —— NSOperation实现多并发之创建队列和开启线程](https://www.jianshu.com/p/9c59592cb1eb)/
+[1. ios并发机制（一） —— GCD中的信号量及几个重要函数](https://www.jianshu.com/p/05be855d654d)  
+[2.ios并发机制（二） —— NSOperation实现多并发之创建任务](https://www.jianshu.com/p/6da05c158c51)  
+[3.ios并发机制（三） —— NSOperation实现多并发之创建队列和开启线程](https://www.jianshu.com/p/9c59592cb1eb)  
 
 
 ### NSOperation串并行的实现
