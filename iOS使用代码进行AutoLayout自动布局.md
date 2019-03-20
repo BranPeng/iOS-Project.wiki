@@ -29,4 +29,19 @@ NSLayoutConstraint类创建具体的约束对象有两种方法：
 
 ***
 
+我们先来看第一种方法，第二种方法我们在后面再讲。
+
++ (instancetype)constraintWithItem:(id)view1 attribute:(NSLayoutAttribute)attr1 relatedBy:(NSLayoutRelation)relation toItem:(id)view2 attribute:(NSLayoutAttribute)attr2 multiplier:(CGFloat)multiplier constant:(CGFloat)c;
+***
+
+这个方法创建了一个约束对象，这个约束对象定义了View1的attribute1属性和View2的attribute2属性之间的关系。他们之间有这样的一个线性等式的关系：
+item1.attribute1 = multiplier × item2.attribute2 + constant
+
+view1
+就是约束左边的视图，也就是上面核心等式中的item1
+attr1
+上面核心等式左边的视图的属性，它是NSLayoutAttribute的枚举类型。
+NSLayoutAttribute：
+***
+
 
