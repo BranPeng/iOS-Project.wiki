@@ -9,13 +9,13 @@
 
 ### 2.代码实现AutoLayout
 
-# 代码实现AutoLayout要注意的点：
+**代码实现AutoLayout要注意的点：**
 * 1.要先禁止视图的autoresizing功能，视图的下列属性设置为NO：
 view.translatesAutoresizingMaskIntoConstraints = NO;
 * 2.添加约束之前，一定保证相关控件都已经添加到各自的父视图上。
 * 3.不再需要为视图设置frame。
 
-# 代码实现AutoLayout的步骤如下：
+**代码实现AutoLayout的步骤如下：**
 * 1.创建一个NSLayoutConstraint类的实例对象作为具体的约束对象。
 * 2.将这个具体的约束对象添加到对应的视图上去。
 
