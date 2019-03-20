@@ -255,3 +255,120 @@ VFL语法：
 ***
 
 这种方法就是使用VFL语法来创建一组约束对象。这个方法返回的是一个数组，这个数组中的对象都是NSLayoutConstraint类的实例对象。
+
+* format
+VFL描述语句
+* opts
+它是NSLayoutFormatOptions的枚举值
+
+typedef NS_OPTIONS(NSUInteger, NSLayoutFormatOptions) {
+    NSLayoutFormatAlignAllLeft = (1 << NSLayoutAttributeLeft),
+    NSLayoutFormatAlignAllRight = (1 << NSLayoutAttributeRight),
+    NSLayoutFormatAlignAllTop = (1 << NSLayoutAttributeTop),
+    NSLayoutFormatAlignAllBottom = (1 << NSLayoutAttributeBottom),
+    NSLayoutFormatAlignAllLeading = (1 << NSLayoutAttributeLeading),
+    NSLayoutFormatAlignAllTrailing = (1 << NSLayoutAttributeTrailing),
+    NSLayoutFormatAlignAllCenterX = (1 << NSLayoutAttributeCenterX),
+    NSLayoutFormatAlignAllCenterY = (1 << NSLayoutAttributeCenterY),
+    NSLayoutFormatAlignAllLastBaseline = (1 << NSLayoutAttributeLastBaseline),
+    NSLayoutFormatAlignAllBaseline NS_SWIFT_UNAVAILABLE("Use 'alignAllLastBaseline' instead") = NSLayoutFormatAlignAllLastBaseline,
+    NSLayoutFormatAlignAllFirstBaseline NS_ENUM_AVAILABLE_IOS(8_0) = (1 << NSLayoutAttributeFirstBaseline),
+    
+    NSLayoutFormatAlignmentMask = 0xFFFF,
+    
+    /* choose only one of these three
+     */
+    NSLayoutFormatDirectionLeadingToTrailing = 0 << 16, // default
+    NSLayoutFormatDirectionLeftToRight = 1 << 16,
+    NSLayoutFormatDirectionRightToLeft = 2 << 16,  
+    
+    NSLayoutFormatDirectionMask = 0x3 << 16,  
+    
+    /* choose only one spacing format
+     */
+    NSLayoutFormatSpacingEdgeToEdge API_AVAILABLE(ios(11.0),tvos(11.0)) = 0 << 19, // default
+    
+    
+    NSLayoutFormatSpacingBaselineToBaseline API_AVAILABLE(ios(11.0),tvos(11.0)) = 1 << 19,
+    
+    NSLayoutFormatSpacingMask API_AVAILABLE(ios(11.0),tvos(11.0)) = 0x1 << 19,
+};
+
+
+比如说现在的VFL语句是@"H:|-50-[redview]-20-[blueview(==redview)]-50-|",而NSLayoutFormatOptions枚举类型是NSLayoutFormatAlignAllCenterY,那么表达的意思就是在水平方向上redview距离左边界是50，blueview距离右边界是50，redview和blueview之间的水平距离是20，并且，redview和blueview的垂直高度一致。opts在这里的作用就是添加一个约束。
+
+* metrics
+这是一个字典类型的参数，这个字典的键必须是出现在VFL语句中的常量字符串，而值则是我们想要这个常量字符串想要代表的值。
+* views
+这是一个字典类型，表示VFL语句中用到的控件。比如说我们在VFL语句中为了简便起见，使用rv代表_redview,使用bv代表_blueview，那么views可以这样写：@{@"rv":_redview,@"bv":_blueview}
+
+### 使用Demo
+* 1.创建一个红色的视图和一个蓝色的视图
+红色视图和蓝色视图等宽等高
+红色视图和蓝色视图在垂直高度上相等
+红色视图和蓝色视图之间的水平距离为20
+红色视图距离左边界的距离为50，蓝色视图距离右边界的距离为50
+代码：
+
+self.redview = [[UIView alloc] init];
+    _redview.backgroundColor = [UIColor redColor];
+    _redview.translatesAutoresizingMaskIntoConstraints = NO;
+    
+    self.blueview = [[UIView alloc] init];
+    _blueview.backgroundColor = [UIColor blueColor];
+    _blueview.translatesAutoresizingMaskIntoConstraints = NO;
+    
+    [self.view addSubview:_redview];
+    [self.view addSubview:_blueview];
+    
+    //设置redview距离左边界为50，blueview距离右边界为50，redview和blueview之间的水平距离为20，且redview和blueview等宽，并且redview和blueview在垂直高度上等高，怎么样？是不是一次性约束了很多条件？
+    NSArray *consts1 = [NSLayoutConstraint constraintsWithVisualFormat:@"H:|-50-[redview]-20-[blueview(==redview)]-50-|" options:NSLayoutFormatAlignAllCenterY metrics:nil views:@{@"redview":_redview,@"blueview":_blueview}];
+    
+    //垂直方向上，redView距离上边界为100，且redview的高度是80
+    NSArray *consts2 = [NSLayoutConstraint constraintsWithVisualFormat:@"V:|-100-[redview(80)]" options:0 metrics:nil views:@{@"redview":_redview}];
+    
+    //设置redview和blueview的头部在同一高度
+    NSLayoutConstraint *constraint = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeTop relatedBy:0 toItem:_blueview attribute:NSLayoutAttributeTop multiplier:1 constant:0];
+    [self.view addConstraints:consts1];
+    [self.view addConstraints:consts2];
+    [self.view addConstraint:constraint];
+
+运行效果：
+
+![结果1.png](https://upload-images.jianshu.io/upload_images/5796542-a95aad6b3f37fd19.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/723/format/webp)
+
+* 2.创建一个红色的视图和一个蓝色的视图
+红色视图和蓝色视图的右边界对齐
+红色视图的宽度是蓝色视图的两倍
+红色视图在水平方向上居中
+红色视图在蓝色视图的上面，红色视图和蓝色视图紧挨着
+代码：
+
+   self.redview = [[UIView alloc] init];
+    _redview.backgroundColor = [UIColor redColor];
+    _redview.translatesAutoresizingMaskIntoConstraints = NO;
+    
+    self.blueview = [[UIView alloc] init];
+    _blueview.backgroundColor = [UIColor blueColor];
+    _blueview.translatesAutoresizingMaskIntoConstraints = NO;
+    
+    [self.view addSubview:_redview];
+    [self.view addSubview:_blueview];
+    
+    //水平方向上，设置redview距离右边界为50，距离左边界为50
+    NSArray *consts1 = [NSLayoutConstraint constraintsWithVisualFormat:@"H:|-50-[redview]-50-|" options:0 metrics:nil views:@{@"redview":_redview}];
+    
+    //垂直方向上，redView距离上边界为100，且redview的高度是80，下面紧挨着blueview，且redview和blueview右边界对齐
+    NSArray *consts2 = [NSLayoutConstraint constraintsWithVisualFormat:@"V:|-100-[redview(80)][blueview(==redview)]" options:NSLayoutFormatAlignAllRight metrics:nil views:@{@"redview":_redview, @"blueview":_blueview}];
+    
+    //设置blueview的宽是redview的一半
+    NSLayoutConstraint *constraint = [NSLayoutConstraint constraintWithItem:_blueview attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:_redview attribute:NSLayoutAttributeWidth multiplier:0.5 constant:0];
+    [self.view addConstraints:consts1];
+    [self.view addConstraints:consts2];
+    [self.view addConstraint:constraint];
+
+运行效果：
+
+![结果2.png](https://upload-images.jianshu.io/upload_images/5796542-0ed9612943882511.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/721/format/webp)
+
+**通过代码量我们能够清晰的看到，使用VFL来进行约束会轻松很多。**
