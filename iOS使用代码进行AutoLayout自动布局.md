@@ -44,7 +44,7 @@ item1.attribute1 = multiplier × item2.attribute2 + constant
 上面核心等式左边的视图的属性，它是NSLayoutAttribute的枚举类型。
 NSLayoutAttribute：
 
-typedef NS_ENUM(NSInteger, NSLayoutAttribute) {
+  typedef NS_ENUM(NSInteger, NSLayoutAttribute) {
     NSLayoutAttributeLeft = 1,
     NSLayoutAttributeRight,
     NSLayoutAttributeTop,
@@ -75,7 +75,7 @@ typedef NS_ENUM(NSInteger, NSLayoutAttribute) {
 * relation
 relation指的是左边的约束和右边的约束之间的关系，左边和右边的云总共有三种关系，即=，>=,<=。所以relation也是一个枚举值：
 
-typedef NS_ENUM(NSInteger, NSLayoutRelation) {
+  typedef NS_ENUM(NSInteger, NSLayoutRelation) {
     NSLayoutRelationLessThanOrEqual = -1,//<=
     NSLayoutRelationEqual = 0,//=
     NSLayoutRelationGreaterThanOrEqual = 1,//>=
@@ -84,15 +84,19 @@ typedef NS_ENUM(NSInteger, NSLayoutRelation) {
 
 
 * view2
+
 约束右边的视图
 
 * attr2
+
 约束右边的视图的属性，和attr1一样是枚举值。
 
 * multiplier
+
 这个就是上面的核心等式中的multiplier，就是乘的倍数。
 
 * c
+
 就是乘的倍数后面加上的一个常量
 
 
