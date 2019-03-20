@@ -1,12 +1,10 @@
-###UIStackView的介绍
+### UIStackView的介绍
 
 1. UIStackView 是iOS9中新增的一个视图，用来管理一行或一列视图的组合。
 
 2. 对于开发者来说堆栈视图(UIStackView)的引入值得一提。我知道对于一些开发者来说使用autolayout设计一些复杂的交互界面是比较困难的。UIStackView正好能帮助到并让我们的开发者的工作变得更容易些。UIStackView提供了一个高效的接口用于平铺一行或一列的视图组合。对于嵌入到StackView的视图，你不用再添加自动布局的约束了。Stack View管理这些子视图的布局，并帮你自动布局约束。也就是说，这些子视图能够适应不同的屏幕尺寸。此外，你可以嵌入一个stack View到另一个stack view中来创建更为复杂的用户界面。不要误解我的意思，这并不意味着你就不需要处理自动布局了。你仍旧要定义一些布局约束来约束stack view。它只是帮你节约了为每个UI元素创建约束的时间，同时它更容易的从布局中添加/删除一个视图。
 
-###UIStackView的在故事版中的两种创建方法
-
- 
+### UIStackView的在故事版中的两种创建方法
 
 1. 方法一:从控件面板中进行拖拽,在控件面板中一共有两个stackView,一个是Horizontal Stack View,这个是子视图水平依次排布另一个Vertical Stack View是子视图垂直排布,选中一个将其拖出
 
@@ -54,7 +52,7 @@
 
 
 ```
-UIView *view1 = [[UIView alloc] init];
+    UIView *view1 = [[UIView alloc] init];
 
     view1.backgroundColor = [UIColor redColor];
 
