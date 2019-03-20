@@ -95,11 +95,163 @@ typedef NS_ENUM(NSInteger, NSLayoutRelation) {
 在添加约束后，要将它作用到对应的view上。
 在添加到view上时要遵循以下规则：
 
-1.对于两个同层级View之间的约束关系，添加到它们的父视图上。
+* 1.对于两个同层级View之间的约束关系，添加到它们的父视图上。
 
 ![相同层级.png](https://upload-images.jianshu.io/upload_images/5796542-d9975807789f88dd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/312/format/webp)
 
+* 2.对于两个不同层级View之间的约束关系，添加到它们最近的共同父View上。
 
+![有层级关系.png](https://upload-images.jianshu.io/upload_images/5796542-275d6b1e4643b0c8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/295/format/webp)
 
+* 3.对于有层次关系的两个View之间的约束关系，添加到层次较高的父View上。
 
+![有层级关系.png](https://upload-images.jianshu.io/upload_images/5796542-2922177eb58a218a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/295/format/webp)
 
+### 3.示例Demo
+
+* 1.创建一个红色的视图和一个蓝色的视图
+红色视图和蓝色视图等宽，为100
+红色视图和蓝色视图等高，为50
+红色视图和蓝色视图在同一水平线上，红色视图在前，红色视图距离左边界为50，蓝色视图距离右边界为50
+红色视图和蓝色视图在垂直方向上距离边界的距离都是50。
+代码：
+self.redview = [[UIView alloc] init];
+    _redview.backgroundColor = [UIColor redColor];
+    _redview.translatesAutoresizingMaskIntoConstraints = NO;
+    
+    self.blueview = [[UIView alloc] init];
+    _blueview.backgroundColor = [UIColor blueColor];
+    _blueview.translatesAutoresizingMaskIntoConstraints = NO;
+    
+    [self.view addSubview:_redview];
+    [self.view addSubview:_blueview];
+    
+    //redview在垂直方向上距离边界为50
+    NSLayoutConstraint *constraint1 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.view attribute:NSLayoutAttributeTop multiplier:1 constant:50];
+    
+    //设置redview的宽
+    NSLayoutConstraint *constraint2 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeWidth multiplier:1 constant:100];
+    
+    //设置reaview的高
+    NSLayoutConstraint *constraint3 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeWidth multiplier:1 constant:50];
+    
+    //设置blueview在垂直高度上和redview等高
+    NSLayoutConstraint *constraint4 = [NSLayoutConstraint constraintWithItem:_blueview attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:_redview attribute:NSLayoutAttributeCenterY multiplier:1 constant:0];
+    
+    //设置blueview和redview等宽
+    NSLayoutConstraint *constraint5 = [NSLayoutConstraint constraintWithItem:_blueview attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:_redview attribute:NSLayoutAttributeWidth multiplier:1 constant:0];
+    
+    //设置blueview和redview等高
+    NSLayoutConstraint *constraint6 = [NSLayoutConstraint constraintWithItem:_blueview attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:_redview attribute:NSLayoutAttributeHeight multiplier:1 constant:0];
+    
+    //redview距离左边界为50
+    NSLayoutConstraint *constraint7 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.view attribute:NSLayoutAttributeLeading multiplier:1 constant:50];
+    
+    //blueview距离右边界为50
+    NSLayoutConstraint *constraint8 = [NSLayoutConstraint constraintWithItem:_blueview attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:self.view attribute:NSLayoutAttributeTrailing multiplier:1 constant:-50];
+    
+    [self.view addConstraint:constraint1];
+    [self.view addConstraint:constraint2];
+    [self.view addConstraint:constraint3];
+    [self.view addConstraint:constraint4];
+    [self.view addConstraint:constraint5];
+    [self.view addConstraint:constraint6];
+    [self.view addConstraint:constraint7];
+    [self.view addConstraint:constraint8];
+
+这段代码看起来比较复杂，当然我们这里也是为了用AutoLayout而用，后面还有更加简便的方法。
+
+![运行结果.png](https://upload-images.jianshu.io/upload_images/5796542-d6bc3a552b723dc2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/719/format/webp)
+
+* 2.创建一个红色视图和一个蓝色视图
+红色视图和蓝色视图的右边界对齐
+蓝色视图的宽度是红色视图的宽度的一半
+红色视图居中对齐
+红色视图在上，蓝色视图在下
+代码：
+self.redview = [[UIView alloc] init];
+    _redview.backgroundColor = [UIColor redColor];
+    _redview.translatesAutoresizingMaskIntoConstraints = NO;
+    
+    self.blueview = [[UIView alloc] init];
+    _blueview.backgroundColor = [UIColor blueColor];
+    _blueview.translatesAutoresizingMaskIntoConstraints = NO;
+    
+    [self.view addSubview:_redview];
+    [self.view addSubview:_blueview];
+    
+    //redview在垂直方向上距离边界为50
+    NSLayoutConstraint *constraint1 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self.view attribute:NSLayoutAttributeTop multiplier:1 constant:50];
+    
+    //设置redview的宽
+    NSLayoutConstraint *constraint2 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeWidth multiplier:1 constant:200];
+    
+    //设置reaview的高
+    NSLayoutConstraint *constraint3 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeWidth multiplier:1 constant:50];
+    
+    //设置readview居中
+    NSLayoutConstraint *constraint4 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeCenterX relatedBy:NSLayoutRelationEqual toItem:self.view attribute:NSLayoutAttributeCenterX multiplier:1 constant:0];
+    
+    //设置blueview宽度是redview的0.5倍
+    NSLayoutConstraint *constraint5 = [NSLayoutConstraint constraintWithItem:_blueview attribute:NSLayoutAttributeWidth relatedBy:NSLayoutRelationEqual toItem:_redview attribute:NSLayoutAttributeWidth multiplier:0.5 constant:0];
+    
+    //设置blueview和redview等高
+    NSLayoutConstraint *constraint6 = [NSLayoutConstraint constraintWithItem:_blueview attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:_redview attribute:NSLayoutAttributeHeight multiplier:1 constant:0];
+    
+    //redview和blueview的右边界对齐
+    NSLayoutConstraint *constraint7 = [NSLayoutConstraint constraintWithItem:_redview attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:_blueview attribute:NSLayoutAttributeTrailing multiplier:1 constant:0];
+    
+    //blueview顶部距离redview为50
+    NSLayoutConstraint *constraint8 = [NSLayoutConstraint constraintWithItem:_blueview attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:_redview attribute:NSLayoutAttributeBottom multiplier:1 constant:50];
+    
+    [self.view addConstraint:constraint1];
+    [self.view addConstraint:constraint2];
+    [self.view addConstraint:constraint3];
+    [self.view addConstraint:constraint4];
+    [self.view addConstraint:constraint5];
+    [self.view addConstraint:constraint6];
+    [self.view addConstraint:constraint7];
+    [self.view addConstraint:constraint8];
+
+运行结果：
+
+![结果.png](https://upload-images.jianshu.io/upload_images/5796542-2407ca6a3dc165bf.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/720/format/webp)
+
+### 4.VFL语言
+
+VFL全称是Visual Format Language，翻译过来是“可视化格式语言”
+VFL是苹果公司为了简化Autolayout的编码而推出的抽象语言
+VFL语法：
+
+* H
+水平方向的约束
+* V:
+垂直方向的约束
+* |
+边界
+* []
+方括号里面是视图
+* ()
+圆括号里面是数值
+* == , >=,<=
+表示数值的大小关系
+
+实例：
+
+1.H:|-50-[button]-50-|
+表达的就是button这个控件距离左边界的距离是50，距离右边界的距离是50。
+2.H:|-20-[button(50)]
+表示button这个控件距离左边界的距离是20且button宽度是50。
+3.V:[button(40)]-20-|
+表示button这个控件的高度是40，且其距离下边界的距离是20
+4.V:[redview]-[yellowview(==redview)]
+在垂直方向上，首先有一个视图redview，然后在其下方，紧挨着有一个视图yellowview，并且redview和yellowview的高度一致
+
+使用VFL来创建约束数组
+在第二部分代码实现AutoLayout中提到过NSLayoutConstraint类创建具体的约束对象有两种方法，在那部分我们只讲了第一种方法，还有第二种方法我们没有讲。
+第二种方法就是：
+
++ (NSArray<__kindof NSLayoutConstraint *> *)constraintsWithVisualFormat:(NSString *)format options:(NSLayoutFormatOptions)opts metrics:(NSDictionary<NSString *,id> *)metrics views:(NSDictionary<NSString *,id> *)views;
+***
+
+这种方法就是使用VFL语法来创建一组约束对象。这个方法返回的是一个数组，这个数组中的对象都是NSLayoutConstraint类的实例对象。
