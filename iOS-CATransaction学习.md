@@ -41,7 +41,7 @@
 通过明确的调用begin,commit来提交动画
 ```
 ```
- [CATransaction begin];
+    [CATransaction begin];
     //显式事务默认开启动画效果,kCFBooleanTrue关闭
     [CATransaction setValue:(id)kCFBooleanFalse
                      forKey:kCATransactionDisableActions];
@@ -57,7 +57,7 @@
 **3.事务嵌套**
 
 ```
-[CATransaction begin];
+    [CATransaction begin];
     
     [CATransaction setDisableActions:YES];
     
