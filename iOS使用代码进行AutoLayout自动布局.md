@@ -80,6 +80,8 @@ typedef NS_ENUM(NSInteger, NSLayoutRelation) {
     NSLayoutRelationEqual = 0,//=
     NSLayoutRelationGreaterThanOrEqual = 1,//>=
 };
+***
+
 
 * view2
 约束右边的视图
