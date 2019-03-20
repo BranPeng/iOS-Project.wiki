@@ -19,3 +19,14 @@ view.translatesAutoresizingMaskIntoConstraints = NO;
 * 1.创建一个NSLayoutConstraint类的实例对象作为具体的约束对象。
 * 2.将这个具体的约束对象添加到对应的视图上去。
 
+1.创建一个NSLayoutConstraint类的实例对象作为具体的约束对象
+
+NSLayoutConstraint类创建具体的约束对象有两种方法：
+
++ (instancetype)constraintWithItem:(id)view1 attribute:(NSLayoutAttribute)attr1 relatedBy:(NSLayoutRelation)relation toItem:(id)view2 attribute:(NSLayoutAttribute)attr2 multiplier:(CGFloat)multiplier constant:(CGFloat)c;
+
++ (NSArray<__kindof NSLayoutConstraint *> *)constraintsWithVisualFormat:(NSString *)format options:(NSLayoutFormatOptions)opts metrics:(NSDictionary<NSString *,id> *)metrics views:(NSDictionary<NSString *,id> *)views;
+
+***
+
+
