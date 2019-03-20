@@ -19,7 +19,7 @@ view.translatesAutoresizingMaskIntoConstraints = NO;
 * 1.创建一个NSLayoutConstraint类的实例对象作为具体的约束对象。
 * 2.将这个具体的约束对象添加到对应的视图上去。
 
-1.创建一个NSLayoutConstraint类的实例对象作为具体的约束对象
+**1.创建一个NSLayoutConstraint类的实例对象作为具体的约束对象**
 
 NSLayoutConstraint类创建具体的约束对象有两种方法：
 
@@ -43,8 +43,7 @@ item1.attribute1 = multiplier × item2.attribute2 + constant
 * attr1
 上面核心等式左边的视图的属性，它是NSLayoutAttribute的枚举类型。
 NSLayoutAttribute：
-
-  typedef NS_ENUM(NSInteger, NSLayoutAttribute) {
+typedef NS_ENUM(NSInteger, NSLayoutAttribute) {
     NSLayoutAttributeLeft = 1,
     NSLayoutAttributeRight,
     NSLayoutAttributeTop,
@@ -74,30 +73,31 @@ NSLayoutAttribute：
 
 * relation
 relation指的是左边的约束和右边的约束之间的关系，左边和右边的云总共有三种关系，即=，>=,<=。所以relation也是一个枚举值：
-
-  typedef NS_ENUM(NSInteger, NSLayoutRelation) {
+typedef NS_ENUM(NSInteger, NSLayoutRelation) {
     NSLayoutRelationLessThanOrEqual = -1,//<=
     NSLayoutRelationEqual = 0,//=
     NSLayoutRelationGreaterThanOrEqual = 1,//>=
 };
-***
 
-
-* view2
-
+* view2 
 约束右边的视图
 
 * attr2
-
 约束右边的视图的属性，和attr1一样是枚举值。
 
 * multiplier
-
 这个就是上面的核心等式中的multiplier，就是乘的倍数。
 
 * c
-
 就是乘的倍数后面加上的一个常量
+
+**2.将这个具体的约束对象添加到对应的视图上去**
+在添加约束后，要将它作用到对应的view上。
+在添加到view上时要遵循以下规则：
+
+1.对于两个同层级View之间的约束关系，添加到它们的父视图上。
+
+![相同层级.png](https://upload-images.jianshu.io/upload_images/5796542-d9975807789f88dd.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/312/format/webp)
 
 
 
