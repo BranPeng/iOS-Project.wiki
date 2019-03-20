@@ -73,6 +73,7 @@ NSLayoutAttribute：
 
 * relation
 relation指的是左边的约束和右边的约束之间的关系，左边和右边的云总共有三种关系，即=，>=,<=。所以relation也是一个枚举值：
+
 typedef NS_ENUM(NSInteger, NSLayoutRelation) {
     NSLayoutRelationLessThanOrEqual = -1,//<=
     NSLayoutRelationEqual = 0,//=
