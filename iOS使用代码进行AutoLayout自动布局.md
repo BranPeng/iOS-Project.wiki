@@ -37,11 +37,41 @@ NSLayoutConstraint类创建具体的约束对象有两种方法：
 这个方法创建了一个约束对象，这个约束对象定义了View1的attribute1属性和View2的attribute2属性之间的关系。他们之间有这样的一个线性等式的关系：
 item1.attribute1 = multiplier × item2.attribute2 + constant
 
-view1
+* view1
 就是约束左边的视图，也就是上面核心等式中的item1
-attr1
+
+* attr1
 上面核心等式左边的视图的属性，它是NSLayoutAttribute的枚举类型。
 NSLayoutAttribute：
+typedef NS_ENUM(NSInteger, NSLayoutAttribute) {
+    NSLayoutAttributeLeft = 1,
+    NSLayoutAttributeRight,
+    NSLayoutAttributeTop,
+    NSLayoutAttributeBottom,
+    NSLayoutAttributeLeading,
+    NSLayoutAttributeTrailing,
+    NSLayoutAttributeWidth,
+    NSLayoutAttributeHeight,
+    NSLayoutAttributeCenterX,
+    NSLayoutAttributeCenterY,
+    NSLayoutAttributeLastBaseline,
+    NSLayoutAttributeBaseline NS_SWIFT_UNAVAILABLE("Use 'lastBaseline' instead") = NSLayoutAttributeLastBaseline,
+    NSLayoutAttributeFirstBaseline NS_ENUM_AVAILABLE_IOS(8_0),
+    
+    
+    NSLayoutAttributeLeftMargin NS_ENUM_AVAILABLE_IOS(8_0),
+    NSLayoutAttributeRightMargin NS_ENUM_AVAILABLE_IOS(8_0),
+    NSLayoutAttributeTopMargin NS_ENUM_AVAILABLE_IOS(8_0),
+    NSLayoutAttributeBottomMargin NS_ENUM_AVAILABLE_IOS(8_0),
+    NSLayoutAttributeLeadingMargin NS_ENUM_AVAILABLE_IOS(8_0),
+    NSLayoutAttributeTrailingMargin NS_ENUM_AVAILABLE_IOS(8_0),
+    NSLayoutAttributeCenterXWithinMargins NS_ENUM_AVAILABLE_IOS(8_0),
+    NSLayoutAttributeCenterYWithinMargins NS_ENUM_AVAILABLE_IOS(8_0),
+    
+    NSLayoutAttributeNotAnAttribute = 0
+};
 ***
+
+
 
 
