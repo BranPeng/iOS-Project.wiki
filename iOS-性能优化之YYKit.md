@@ -1,4 +1,4 @@
-### YYKit  [网址](https://github.com/ibireme)
+### [YYKit](https://github.com/ibireme)
 
 [YYText 源码剖析：CoreText 与异步绘制](https://www.jianshu.com/p/b9ac1b5d8f01)  
 [YYAsyncLayer 源码剖析：异步绘制](https://www.jianshu.com/p/154451e4bd42)  
