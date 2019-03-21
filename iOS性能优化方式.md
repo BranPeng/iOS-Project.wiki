@@ -54,8 +54,8 @@ Apple有一个 Collections Programming Topics 的文档详尽介绍了可用的c
 
 ### 9. 重用和延迟加载(lazy load) Views
 
-更多的view意味着更多的渲染，也就是更多的CPU和内存消耗，对于那种嵌套了很多view在UIScrollView里边的app更是如此。
-这里我们用到的技巧就是模仿UITableView和UICollectionView的操作: 不要一次创建所有的subview，而是当需要时才创建，当它们完成了使命，把他们放进一个可重用的队列中。
+更多的view意味着更多的渲染，也就是更多的CPU和内存消耗，对于那种嵌套了很多view在`UIScrollView`里边的app更是如此。
+这里我们用到的技巧就是模仿`UITableView`和`UICollectionView`的操作: 不要一次创建所有的subview，而是当需要时才创建，当它们完成了使命，把他们放进一个可重用的队列中。
 这样的话你就只需要在滚动发生时创建你的views，避免了不划算的内存分配。
 创建views的能效问题也适用于你app的其它方面。想象一下一个用户点击一个按钮的时候需要呈现一个view的场景。有两种实现方法：
 
@@ -88,8 +88,8 @@ NSURLConnection默认会缓存资源在内存或者存储中根据它所加载�
 ```
 注意你可以通过 NSURLConnection 获取一个URL request， AFNetworking也一样的。这样你就不必为采用这条tip而改变所有的networking代码了。
 如果想了解更多关于HTTP caching, NSURLCache, NSURLConnection的相关知识，可以读下这篇文章()
-如果你需要缓存其它不是HTTP Request的东西，你可以用NSCache。
-NSCache和NSDictionary类似，不同的是系统回收内存的时候它会自动删掉它的内容。
+如果你需要缓存其它不是HTTP Request的东西，你可以用`NSCache`。
+`NSCache`和`NSDictionary`类似，不同的是系统回收内存的时候它会自动删掉它的内容。
 
 ### 11. 权衡渲染方法
 
@@ -114,7 +114,7 @@ NSCache和NSDictionary类似，不同的是系统回收内存的时候它会自�
 
 ### 13. 重用大开销对象
 
-一些objects的初始化很慢，比如NSDateFormatter和NSCalendar。然而，你又不可避免地需要使用它们，比如从JSON或者XML中解析数据。
+一些objects的初始化很慢，比如`NSDateFormatter`和`NSCalendar`。然而，你又不可避免地需要使用它们，比如从JSON或者XML中解析数据。
 想要避免使用这个对象的瓶颈你就需要重用他们，可以通过添加属性到你的class里或者创建静态变量来实现。
 注意如果你要选择第二种方法，对象会在你的app运行时一直存在于内存中，和单例(singleton)很相似。
 下面的代码说明了使用一个属性来延迟加载一个date formatter. 第一次调用时它会创建一个新的实例，以后的调用则将返回已经创建的实例：
@@ -164,17 +164,17 @@ NSCache和NSDictionary类似，不同的是系统回收内存的时候它会自�
 
 在View里放背景图片就像很多其它iOS编程一样有很多方法:
 
-1. 使用UIColor的 colorWithPatternImage来设置背景色；
+1. 使用UIColor的 `colorWithPatternImage`来设置背景色；
 2. 在view中添加一个UIImageView作为一个子View。
 
-如果你使用全画幅的背景图，你就必须使用UIImageView因为UIColor的colorWithPatternImage是用来创建小的重复的图片作为背景的。这种情形下使用UIImageView可以节约不少的内存：
+如果你使用全画幅的背景图，你就必须使用UIImageView因为UIColor的`colorWithPatternImage`是用来创建小的重复的图片作为背景的。这种情形下使用UIImageView可以节约不少的内存：
 
 ```
 // You could also achieve the same result in Interface Builder
 UIImageView *backgroundView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"background"]];
 [self.view addSubview:backgroundView];
 ```
-如果你用小图平铺来创建背景，你就需要用UIColor的colorWithPatternImage来做了，它会更快地渲染也不会花费很多内存：
+如果你用小图平铺来创建背景，你就需要用UIColor的`colorWithPatternImage`来做了，它会更快地渲染也不会花费很多内存：
 ```
 self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageNamed:@"background"]];
 ```
@@ -202,7 +202,7 @@ view.layer.shadowOpacity = 0.6;
 看起来很简单，对吧。
 可是，坏消息是使用这个方法也有它的问题… Core Animation不得不先在后台得出你的图形并加好阴影然后才渲染，这开销是很大的。
 使用shadowPath的话就避免了这个问题：
-view.layer.shadowPath = [[UIBezierPath bezierPathWithRect:view.bounds] CGPath];
+`view.layer.shadowPath = [[UIBezierPath bezierPathWithRect:view.bounds] CGPath];`
 使用shadow path的话iOS就不必每次都计算如何渲染，它使用一个预先计算好的路径。但问题是自己计算path的话可能在某些View中比较困难，且每当view的frame变化的时候你都需要去update shadow path.
 
 ### 20. 优化Table View
@@ -222,3 +222,76 @@ Table view需要有很好的滚动性能，不然用户会在滚动过程中发�
 * 尽量使用rowHeight, sectionFooterHeight 和 sectionHeaderHeight来设定固定的高，不要请求delegate
 
 ### 21. 选择正确的数据存储选项
+当做本地数据存储时你会怎么做？
+你有很多选择，比如：
+
+* 使用NSUerDefaults
+* 使用XML, JSON, 或者 plist
+* 使用NSCoding存档
+* 使用类似SQLite的本地SQL数据库
+* 使用 Core Data
+
+NSUserDefaults的问题是什么？虽然它很nice也很便捷，但是它只适用于小数据，比如一些简单的布尔型的设置选项，再大点你就要考虑其它方式了
+XML这种结构化档案呢？总体来说，你需要读取整个文件到内存里去解析，这样是很不经济的。使用SAX又是一个很麻烦的事情。
+NSCoding？不幸的是，它也需要读写文件，所以也有以上问题。
+当存储大块数据时,以上的方法都不适用. 在这种应用场景下，使用SQLite 或者 Core Data比较好。使用这些技术你用特定的查询语句就能只加载你需要的对象。
+在性能层面来讲，SQLite和Core Data是很相似的。他们的不同在于具体使用方法。Core Data代表一个对象的graph model，但SQLite就是一个DBMS。Apple在一般情况下建议使用Core Data，但是如果你有理由不使用它，那么就去使用更加底层的SQLite吧。
+
+### 22. 加速启动时间
+
+快速打开app是很重要的，特别是用户第一次打开它时，对app来讲，第一印象太太太重要了。
+
+* 你能做的就是使它尽可能做更多的异步任务，比如加载远端或者数据库数据，解析数据。
+还是那句话，避免过于庞大的XIB，因为他们是在主线程上加载的。所以尽量使用没有这个问题的Storyboards吧！
+注意，用Xcode debug时watchdog并不运行，一定要把设备从Xcode断开来测试启动速度
+
+### 23. 使用Autorelease Pool
+`NSAutoreleasePool`负责释放block中的autoreleased objects。一般情况下它会自动被UIKit调用。但是有些状况下你也需要手动去创建它。
+假如你创建很多临时对象，你会发现内存一直在减少直到这些对象被release的时候。这是因为只有当UIKit用光了autorelease pool的时候memory才会被释放。
+好消息是你可以在你自己的@autoreleasepool里创建临时的对象来避免这个行为：
+
+```
+  NSArray *urls = <# An array of file URLs #>;
+    for(NSURL *url in urls) {
+        @autoreleasepool {
+            NSError *error;
+            NSString *fileContents = [NSString stringWithContentsOfURL:url
+                                             encoding:NSUTF8StringEncoding error:&error];
+            /* Process the string, creating and autoreleasing more objects. */
+        }
+   }
+```
+这段代码在每次遍历后释放所有autorelease对象
+
+### 24. 选择是否缓存图片
+
+常见的从bundle中加载图片的方式有两种，一个是用`imageNamed`，二是用`imageWithContentsOfFile`，第一种比较常见一点。
+既然有两种类似的方法来实现相同的目的，那么他们之间的差别是什么呢？
+`imageNamed`的优点是当加载时会缓存图片。`imageNamed`的文档中这么说:
+这个方法用一个指定的名字在系统缓存中查找并返回一个图片对象如果它存在的话。如果缓存中没有找到相应的图片，这个方法从指定的文档中加载然后缓存并返回这个对象。
+相反的，`imageWithContentsOfFile`仅加载图片。
+下面的代码说明了这两种方法的用法:
+
+```
+UIImage *img = [UIImage imageNamed:@"myImage"];// caching
+// or
+UIImage *img = [UIImage imageWithContentsOfFile:@"myImage"];// no caching
+```
+那么我们应该如何选择呢？
+如果你要加载一个大图片而且是一次性使用，那么就没必要缓存这个图片，用`imageWithContentsOfFile`足矣，这样不会浪费内存来缓存它。
+然而，在图片反复重用的情况下`imageNamed`是一个好得多的选择。
+
+### 25. 避免日期格式转换
+
+如果你要用`NSDateFormatter`来处理很多日期格式，应该小心以待。就像先前提到的，任何时候重用`NSDateFormatters`都是一个好的实践。
+然而，如果你需要更多速度，那么直接用C是一个好的方案。Sam Soffes有一个不错的帖子(http://soff.es/how-to-drastically-improve-your-app-with-an-afternoon-and-instruments)里面有一些可以用来解析ISO-8601日期字符串的代码，简单重写一下就可以拿来用了。
+嗯，直接用C来搞，看起来不错了，但是你相信吗，我们还有更好的方案！
+如果你可以控制你所处理的日期格式，尽量选择Unix时间戳。你可以方便地从时间戳转换到NSDate:
+
+```
+ - (NSDate*)dateFromUnixTimestamp:(NSTimeInterval)timestamp {
+   return[NSDate dateWithTimeIntervalSince1970:timestamp];
+ }
+```
+这样会比用C来解析日期字符串还快！
+需要注意的是，许多web API会以微秒的形式返回时间戳，因为这种格式在javascript中更方便使用。记住用`dateFromUnixTimestamp`之前除以1000就好了。
