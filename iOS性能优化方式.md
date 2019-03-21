@@ -295,3 +295,36 @@ UIImage *img = [UIImage imageWithContentsOfFile:@"myImage"];// no caching
 ```
 这样会比用C来解析日期字符串还快！
 需要注意的是，许多web API会以微秒的形式返回时间戳，因为这种格式在javascript中更方便使用。记住用`dateFromUnixTimestamp`之前除以1000就好了。
+
+解析ISO-8601日期字符串的代码:
+```
+#include <time.h>
+
++ (NSDate *)dateFromISO8601String:(NSString *)string {
+    if (!string) {
+        return nil;
+    }
+
+    struct tm tm;
+    time_t t;
+
+    strptime([string cStringUsingEncoding:NSUTF8StringEncoding], "%Y-%m-%dT%H:%M:%S%z", &tm);
+    tm.tm_isdst = -1;
+    t = mktime(&tm);
+
+    return [NSDate dateWithTimeIntervalSince1970:t + [[NSTimeZone localTimeZone] secondsFromGMT]];
+}
+
+
+- (NSString *)ISO8601String {
+    struct tm *timeinfo;
+    char buffer[80];
+
+    time_t rawtime = [self timeIntervalSince1970] - [[NSTimeZone localTimeZone] secondsFromGMT];
+    timeinfo = localtime(&rawtime);
+
+    strftime(buffer, 80, "%Y-%m-%dT%H:%M:%S%z", timeinfo);
+
+    return [NSString stringWithCString:buffer encoding:NSUTF8StringEncoding];
+}
+```
