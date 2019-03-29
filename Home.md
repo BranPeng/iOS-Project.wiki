@@ -14,4 +14,7 @@ github地址：https://github.com/wanggang1128/WGPushControllerKit
 [iOS 多线程：『RunLoop』详尽总结](https://www.jianshu.com/p/d260d18dd551)
 
 iOS 组件化  
-[IOS-组件化架构漫谈](https://www.cnblogs.com/oc-bowen/p/5885476.html)
+[IOS-组件化架构漫谈](https://www.cnblogs.com/oc-bowen/p/5885476.html)  
+[在现有工程中实施基于CTMediator的组件化方案](https://casatwy.com/modulization_in_action.html)  
+[iOS组件化及架构设计](https://www.jianshu.com/p/d88aef8e29a4)  
+[iOS组件化及架构设计](http://www.cocoachina.com/cms/wap.php?action=article&id=25378)
