@@ -35,9 +35,10 @@ UINavigationController 全屏 pop
 [[iOS]如何重新架构 JPVideoPlayer ?](https://www.jianshu.com/p/66638bdfd537)  
 [[iOS]一次立竿见影的启动时间优化](https://www.jianshu.com/p/c1734cbdf39b)  
 [[iOS]JPVideoPlayer 3.0 使用介绍](https://www.jianshu.com/p/282e3e0cfe78)  
-[[iOS]5 分钟实现抖音 APP](https://www.jianshu.com/p/c8926f6c91c6)
+[[iOS]JPVideoPlayer 3.0 源码解析](https://www.jianshu.com/p/5de1965824d4)  
+[[iOS]5 分钟实现抖音 APP](https://www.jianshu.com/p/c8926f6c91c6)  
 [[iOS]一次高效的依赖注入](https://www.jianshu.com/p/777ec5edbac9)  
-[[iOS]一次立竿见影的首页渲染时间优化](https://www.jianshu.com/p/b073a856e3e7)
+[[iOS]一次立竿见影的首页渲染时间优化](https://www.jianshu.com/p/b073a856e3e7)  
 
 iOS数据结构与算法实战  
 [iOS数据结构与算法实战](https://github.com/renmoqiqi/100-Days-Of-iOS-DataStructure-Algorithm)
