@@ -20,11 +20,11 @@ iOS 组件化
 [iOS组件化及架构设计](http://www.cocoachina.com/cms/wap.php?action=article&id=25378)
 
 
-UINavigationController 全屏 pop 
-[[iOS]UINavigationController全屏pop之为每个控制器自定义UINavigationBar](https://www.jianshu.com/p/88bc827f0692)
-[[iOS]UINavigationController 全屏 pop 之为每个控制器添加底部联动视图](https://www.jianshu.com/p/3ed21414551a)
-[[iOS]UINavigationController全屏pop之为控制器添加左滑push](https://www.jianshu.com/p/ff68b5e646fc)
-[[iOS]调和 pop 手势导致 AVPlayer 播放卡顿](https://www.jianshu.com/p/be02059b9e6a)
+UINavigationController 全屏 pop  
+[[iOS]UINavigationController全屏pop之为每个控制器自定义UINavigationBar](https://www.jianshu.com/p/88bc827f0692)  
+[[iOS]UINavigationController 全屏 pop 之为每个控制器添加底部联动视图](https://www.jianshu.com/p/3ed21414551a)  
+[[iOS]UINavigationController全屏pop之为控制器添加左滑push](https://www.jianshu.com/p/ff68b5e646fc)  
+[[iOS]调和 pop 手势导致 AVPlayer 播放卡顿](https://www.jianshu.com/p/be02059b9e6a)  
 
 iOS数据结构与算法实战  
 [iOS数据结构与算法实战](https://github.com/renmoqiqi/100-Days-Of-iOS-DataStructure-Algorithm)
