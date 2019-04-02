@@ -54,3 +54,9 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [质量监控-DNS劫持](https://www.jianshu.com/p/08f7146e045f)
 
 [iOS端HttpDns集成方案](https://www.jianshu.com/p/cd4c1bf1fd5f)
+
+[app直播---原理篇](https://www.cnblogs.com/XYQ-208910/p/5859297.html)
+
+[iOS简单直播实现（一：创建本地rtmp服务器）](https://www.cnblogs.com/fusheng-it/p/5737919.html)  
+[iOS简单直播实现（二：推流）](https://www.cnblogs.com/fusheng-it/p/5760271.html)  
+[iOS简单直播实现（三：IJKMediaFramework拉流）](https://www.cnblogs.com/fusheng-it/p/5760841.html)  
