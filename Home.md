@@ -26,5 +26,18 @@ UINavigationController 全屏 pop
 [[iOS]UINavigationController全屏pop之为控制器添加左滑push](https://www.jianshu.com/p/ff68b5e646fc)  
 [[iOS]调和 pop 手势导致 AVPlayer 播放卡顿](https://www.jianshu.com/p/be02059b9e6a)  
 
+[[iOS]0 行代码集成 UILabel 字符串匹配](https://www.jianshu.com/p/c20b8b44adb3)  
+[[iOS]用 TimeProfiler 揪出那些耗时函数](https://www.jianshu.com/p/0fd670547235)  
+[[iOS]过渡动画之入门模仿系统](https://www.jianshu.com/p/bd11750d4712)  
+[[iOS]过渡动画之高级模仿 airbnb](https://www.jianshu.com/p/fd8a3f0c6f7f)  
+[[iOS]艺术二维码之路](https://www.jianshu.com/p/5ab0dd4c5442)  
+[[iOS]终极横竖屏切换解决方案](https://www.jianshu.com/p/42bc210f574b)  
+[[iOS]如何重新架构 JPVideoPlayer ?](https://www.jianshu.com/p/66638bdfd537)  
+[[iOS]一次立竿见影的启动时间优化](https://www.jianshu.com/p/c1734cbdf39b)  
+[[iOS]JPVideoPlayer 3.0 使用介绍](https://www.jianshu.com/p/282e3e0cfe78)  
+[[iOS]5 分钟实现抖音 APP](https://www.jianshu.com/p/c8926f6c91c6)
+[[iOS]一次高效的依赖注入](https://www.jianshu.com/p/777ec5edbac9)  
+[[iOS]一次立竿见影的首页渲染时间优化](https://www.jianshu.com/p/b073a856e3e7)
+
 iOS数据结构与算法实战  
 [iOS数据结构与算法实战](https://github.com/renmoqiqi/100-Days-Of-iOS-DataStructure-Algorithm)
