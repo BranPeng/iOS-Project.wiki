@@ -68,3 +68,6 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [iOS特效之破碎的ViewController](https://www.jianshu.com/p/1f4984c4e653)  
 [iOS特效之仿Mac窗口最小化的神奇效果](https://www.jianshu.com/p/31f6f10ce09a)  
 
+CALayer
+[【重读iOS】认识CALayer](https://www.jianshu.com/p/e3c118e56c9a)  
+[iOS设置圆角的方法及指定圆角的位置](https://www.cnblogs.com/weiming4219/p/7680715.html)  
