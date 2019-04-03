@@ -51,7 +51,8 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [iOS：集成ijkplayer视频直播](https://www.cnblogs.com/XYQ-208910/p/5856815.html)  
 [TFMediaPlayer](https://github.com/FindCrt/TFMediaPlayer)  
 [用OpenGLES实现yuv420p视频播放界面](https://www.jianshu.com/p/9e5588bb4c2f)  
-[ijkPlayer主流程分析](https://www.jianshu.com/p/a11c724c5b2b)  
+[ijkPlayer主流程分析](https://www.jianshu.com/p/a11c724c5b2b) 
+[带问题重读ijkPlayer](https://www.jianshu.com/p/814f3a0ee997)   
 [金山视频云](https://www.jianshu.com/u/b2227c3472fd)  
 
 
