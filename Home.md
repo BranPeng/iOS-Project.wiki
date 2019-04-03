@@ -52,6 +52,7 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [TFMediaPlayer](https://github.com/FindCrt/TFMediaPlayer)  
 [用OpenGLES实现yuv420p视频播放界面](https://www.jianshu.com/p/9e5588bb4c2f)  
 [ijkPlayer主流程分析](https://www.jianshu.com/p/a11c724c5b2b)  
+[金山视频云](https://www.jianshu.com/u/b2227c3472fd)  
 
 
 [质量监控-DNS劫持](https://www.jianshu.com/p/08f7146e045f)
