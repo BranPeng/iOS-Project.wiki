@@ -71,3 +71,5 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 CALayer
 [【重读iOS】认识CALayer](https://www.jianshu.com/p/e3c118e56c9a)  
 [iOS设置圆角的方法及指定圆角的位置](https://www.cnblogs.com/weiming4219/p/7680715.html)  
+[iOS动画全面解析](https://www.jianshu.com/p/9b87bf479311)  
+
