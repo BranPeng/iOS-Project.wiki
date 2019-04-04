@@ -76,5 +76,12 @@ CALayer
 
 ## 编解码  
 [iOS-H264 硬解码](https://www.jianshu.com/p/fb78ee430949)  
+[H264基础简介](https://www.jianshu.com/p/8edb448cf22e)  
+[iOS-VideoToolbox硬编码H264](https://www.jianshu.com/p/67d0dd931ed6)  
+[VideoToolbox硬解码H264流播放](https://www.jianshu.com/p/72f02136eaf8)  
+[iOS硬解H.264：-VideoToolboxDemo源码分析](https://www.cnblogs.com/sunminmin/p/4976418.html)  
+[iOS8 H264VideoToolBox硬件编解码](https://www.jianshu.com/p/b42487f60fe6)  
+
+
 
 
