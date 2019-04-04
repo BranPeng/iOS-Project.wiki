@@ -74,3 +74,7 @@ CALayer
 [iOS设置圆角的方法及指定圆角的位置](https://www.cnblogs.com/weiming4219/p/7680715.html)  
 [iOS动画全面解析](https://www.jianshu.com/p/9b87bf479311)  
 
+## 编解码  
+[iOS-H264 硬解码](https://www.jianshu.com/p/fb78ee430949)  
+
+
