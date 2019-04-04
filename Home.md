@@ -82,6 +82,8 @@ CALayer
 [iOS硬解H.264：-VideoToolboxDemo源码分析](https://www.cnblogs.com/sunminmin/p/4976418.html)  
 [iOS8 H264VideoToolBox硬件编解码](https://www.jianshu.com/p/b42487f60fe6)  
 
+[iOS图像最佳实践总结](https://www.jianshu.com/p/128e59cb0893)  
+
 
 
 
