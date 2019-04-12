@@ -121,6 +121,12 @@ CALayer
 
 
 
+[记音频播放的两个错误](https://www.jianshu.com/p/88419481fdfb)  
+[视频播放：内存对齐导致的width不等于linesize和解决](https://www.jianshu.com/p/7c2f61905abf)  
+[audioUnit混音](https://www.jianshu.com/p/ddcb07762750)  
+[iOS音频-audioUnit总结](https://www.jianshu.com/p/f859640fcb33)  
+[FFmpeg视频播放的内存管理](https://www.jianshu.com/p/9f45d283d904)  
+[视频库LFLiveKit分析（一）:视频采集](https://www.jianshu.com/p/f270ad35b17a)  
 
 
 
