@@ -130,3 +130,9 @@ CALayer
 
 
 [【重读iOS】网络请求2：应用](https://www.jianshu.com/p/b2adc13dd5ce)
+
+[Storyboard/xib小技巧](https://www.cnblogs.com/mingfung-liu/p/4686714.html)
+
+[Storyboard一些特性及操作技巧整理](https://www.jianshu.com/p/f97c561c8d21)
+
+[swift中storyBoard Reference搭建主界面](https://www.cnblogs.com/cqb-learner/p/5916353.html)
