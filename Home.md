@@ -129,4 +129,4 @@ CALayer
 [视频库LFLiveKit分析（一）:视频采集](https://www.jianshu.com/p/f270ad35b17a)  
 
 
-
+[【重读iOS】网络请求2：应用](https://www.jianshu.com/p/b2adc13dd5ce)
