@@ -19,11 +19,12 @@ iOS 组件化
 [IOS-组件化架构漫谈](https://www.cnblogs.com/oc-bowen/p/5885476.html)  
 [在现有工程中实施基于CTMediator的组件化方案](https://casatwy.com/modulization_in_action.html)  
 [iOS组件化及架构设计](https://www.jianshu.com/p/d88aef8e29a4)  
-[iOS组件化及架构设计](http://www.cocoachina.com/cms/wap.php?action=article&id=25378)
+[iOS组件化及架构设计](http://www.cocoachina.com/cms/wap.php?action=article&id=25378)  
 [阿里的BeeHive](https://github.com/alibaba/BeeHive/blob/master/README-CN.md)  
-[ZIKRouter](https://github.com/Zuikyo/ZIKRouter)
-
-
+[ZIKRouter](https://github.com/Zuikyo/ZIKRouter)  
+[iOS 架构模式 - 简述 MVC, MVP, MVVM 和 VIPER](https://blog.coding.net/blog/ios-architecture-patterns)  
+[iOS架构模式-VIPER](https://www.jianshu.com/p/340b39c6d256)  
+ 
 
 UINavigationController 全屏 pop  
 [[iOS]UINavigationController全屏pop之为每个控制器自定义UINavigationBar](https://www.jianshu.com/p/88bc827f0692)  
