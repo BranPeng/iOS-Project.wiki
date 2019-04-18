@@ -1,5 +1,7 @@
-[VIPER架构浅析](https://www.jianshu.com/p/524c1ce1be09)
-[iOS架构模式-VIPER](https://www.jianshu.com/p/340b39c6d256)
+[VIPER架构浅析](https://www.jianshu.com/p/524c1ce1be09)  
+[iOS架构模式-VIPER](https://www.jianshu.com/p/340b39c6d256)  
+[iOS VIPER架构实践(一)：从MVC到MVVM到VIPER](https://www.jianshu.com/p/8418fba98e1a)  
+[iOS VIPER架构实践(二)：VIPER详解与实现](https://www.jianshu.com/p/de96a056b66a)
 
 ### 什么是 VIPER？
 
