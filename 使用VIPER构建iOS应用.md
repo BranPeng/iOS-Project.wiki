@@ -1,3 +1,6 @@
+[VIPER架构浅析](https://www.jianshu.com/p/524c1ce1be09)
+[iOS架构模式-VIPER](https://www.jianshu.com/p/340b39c6d256)
+
 ### 什么是 VIPER？
 
 VIPER 是一个创建 iOS 应用简明构架的程序。VIPER 可以是视图 (View)，交互器 (Interactor)，展示器 (Presenter)，实体 (Entity) 以及路由 (Routing) 的首字母缩写。简明架构将一个应用程序的逻辑结构划分为不同的责任层。这使得它更容易隔离依赖项 (如数据库)，也更容易测试各层间的边界处的交互：
