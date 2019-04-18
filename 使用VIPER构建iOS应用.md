@@ -1,7 +1,8 @@
 [VIPER架构浅析](https://www.jianshu.com/p/524c1ce1be09)  
 [iOS架构模式-VIPER](https://www.jianshu.com/p/340b39c6d256)  
 [iOS VIPER架构实践(一)：从MVC到MVVM到VIPER](https://www.jianshu.com/p/8418fba98e1a)  
-[iOS VIPER架构实践(二)：VIPER详解与实现](https://www.jianshu.com/p/de96a056b66a)
+[iOS VIPER架构实践(二)：VIPER详解与实现](https://www.jianshu.com/p/de96a056b66a)  
+[使用VIPER构建iOS应用](http://www.cocoachina.com/ios/20140703/9016.html) https://github.com/objcio/issue-13-viper
 
 ### 什么是 VIPER？
 
@@ -23,11 +24,11 @@ VIPER 的不同层提供了明确的程序逻辑以及导航控制代码来应�
 
 ### VIPER 的主要部分
 
-* **视图：**根据展示器的要求显示界面，并将用户输入反馈给展示器。
-* **交互器：**包含由用例指定的业务逻辑。
-* **展示器：**包含为显示（从交互器接受的内容）做的准备工作的相关视图逻辑，并对用户输入进行反馈（从交互器获取新数据）。
-* **实体：**包含交互器要使用的基本模型对象。
-* **路由：**包含用来描述屏幕显示和显示顺序的导航逻辑。
+* 视图：根据展示器的要求显示界面，并将用户输入反馈给展示器。
+* 交互器：包含由用例指定的业务逻辑。
+* 展示器：包含为显示（从交互器接受的内容）做的准备工作的相关视图逻辑，并对用户输入进行反馈（从交互器获取新数据）。
+* 实体：包含交互器要使用的基本模型对象。
+* 路由：包含用来描述屏幕显示和显示顺序的导航逻辑。
 
 这种分隔形式同样遵循单一责任原则。交互器负责业务分析的部分，展示器代表交互设计师，而视图相当于视觉设计师。
 
@@ -41,3 +42,54 @@ VIPER 的不同层提供了明确的程序逻辑以及导航控制代码来应�
 
 交互器在应用中代表着一个独立的用例。它具有业务逻辑以操纵模型对象（实体）执行特定的任务。交互器中的工作应当独立与任何用户界面，同样的交互器可以同时运用于 iOS 应用或者 OS X 应用中。
 
+由于交互器是一个 PONSO (Plain Old NSObject，普通的 NSObject)，它主要包含了逻辑，因此很容易使用 TDD 进行开发。
+ 
+示例应用的主要用例是向用户展示所有的待办事项（比如任何截止于下周末的任务）。此类用例的业务逻辑主要是找出今天至下周末之间将要到期的待办事项，然后为它们分配一个相对的截止日期，比如今天，明天，本周以内，或者下周。
+
+以下是来自 VTDListInteractor 的对应方法：
+
+```
+- (void)findUpcomingItems 
+{ 
+    __weak typeof(self) welf = self; 
+    NSDate* today = [self.clock today]; 
+    NSDate* endOfNextWeek = [[NSCalendar currentCalendar] dateForEndOfFollowingWeekWithDate:today]; 
+    [self.dataManager todoItemsBetweenStartDate:today endDate:endOfNextWeek completionBlock:^(NSArray* todoItems) { 
+        [welf.output foundUpcomingItems:[welf upcomingItemsFromToDoItems:todoItems]]; 
+    }]; 
+} 
+```
+
+**实体**
+实体是被交互器操作的模型对象，并且它们只被交互器所操作。交互器永远不会传输实体至表现层 (比如说展示器)。
+
+实体也应该是 PONSOs。如果你使用 Core Data，最好是将托管对象保持在你的数据层之后，交互器不应与 NSManageObjects 协同工作。
+
+这里是我们的待办事项服务的实体：
+
+```
+@interface VTDTodoItem : NSObject 
+ 
+@property (nonatomic, strong)   NSDate*     dueDate; 
+@property (nonatomic, copy)     NSString*   name; 
+ 
++ (instancetype)todoItemWithDueDate:(NSDate*)dueDate name:(NSString*)name; 
+ 
+@end 
+```
+
+不要诧异于你的实体仅仅是数据结构，任何依赖于应用的逻辑都应该放到交互器中。
+
+**展示器**
+展示器是一个主要包含了驱动用户界面的逻辑的 PONSO，它总是知道何时呈现用户界面。基于其收集来自用户交互的输入功能，它可以在合适的时候更新用户界面并向交互器发送请求。
+
+当用户点击 “+” 键新建待办事项时，addNewEntry 被调用。对于此项操作，展示器会要求 wireframe 显示用户界面以增加新项目：
+
+```
+- (void)addNewEntry 
+{ 
+    [self.listWireframe presentAddInterface]; 
+} 
+```
+
+展示器还会从交互器接收结果并将结果转换成能够在视图中有效显示的形式。
