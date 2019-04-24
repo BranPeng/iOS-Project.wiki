@@ -138,3 +138,5 @@ CALayer
 [iOS--复数cell下优雅的的代码结构](https://www.jianshu.com/p/723e8435586d)
 
 [iOS如何区分App和SDK内部crash](http://www.cocoachina.com/ios/20190415/26804.html)
+
+[一个轻量级的基于block回调通知的对象KVO扩展](https://github.com/youngsoft/YSObserver)
