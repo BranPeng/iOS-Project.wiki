@@ -4,8 +4,8 @@ Runtime实现页面跳转不需要#import "xxx.h",九宫格菜单可配置
 2、项目后期做组件化，涉及到跨业务组件的话，需要解耦
 3、在做个性化定制时，可根据后台返回，实现可配置(例如九宫格菜单可配置)。
 
-简书地址：https://www.jianshu.com/p/305cce2d513f
-github地址：https://github.com/wanggang1128/WGPushControllerKit
+简书地址：https://www.jianshu.com/p/305cce2d513f  
+github地址：https://github.com/wanggang1128/WGPushControllerKit  
 
 [iOS一个Category工具库](https://github.com/tianya2416/AppBaseCategory)
 
