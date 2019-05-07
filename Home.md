@@ -83,7 +83,7 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [一步一步教你实现iOS音频频谱动画（一）](https://juejin.im/post/5c1bbec66fb9a049cb18b64c)  
 [一步一步教你实现iOS音频频谱动画（二）](https://juejin.im/post/5c26d44ae51d45619a4b8b1e)  
 [iOS音频频谱动画](https://github.com/potato04/AudioSpectrum)  
-
+[类似于qq的果冻效果下拉](https://github.com/cdpenggod/CDPDIYRefresh)  
 
 
 
