@@ -9,7 +9,9 @@
 2、介绍
 
 ```
-   从IOS5开始，IOS系统已经在siri上集成了语音合成的功能，但是是私有API。但是在IOS7，新增了一个简单的API----AVSpeechSynthesizer来做这件事情。使用苹果提供的AVSpeechSynthesizer语音合成器，可以通过简单的代码做到朗读文本。
+从IOS5开始，IOS系统已经在siri上集成了语音合成的功能，但是是私有API。
+但是在IOS7，新增了一个简单的API----AVSpeechSynthesizer来做这件事情。
+使用苹果提供的AVSpeechSynthesizer语音合成器，可以通过简单的代码做到朗读文本。
 ```
 
 3、实现
