@@ -9,6 +9,7 @@ github地址：https://github.com/wanggang1128/WGPushControllerKit
 
 
 
+
 ## iOS 组件化  
 [IOS-组件化架构漫谈](https://www.cnblogs.com/oc-bowen/p/5885476.html)  
 [在现有工程中实施基于CTMediator的组件化方案](https://casatwy.com/modulization_in_action.html)  
@@ -20,6 +21,8 @@ github地址：https://github.com/wanggang1128/WGPushControllerKit
 [iOS架构模式-VIPER](https://www.jianshu.com/p/340b39c6d256)  
 [一名一线开发对于App架构和组件化的思考](https://github.com/Lobster-King/AppArticles/blob/master/Architecture/%E4%B8%80%E5%90%8D%E4%B8%80%E7%BA%BF%E5%BC%80%E5%8F%91%E5%AF%B9%E4%BA%8EApp%E6%9E%B6%E6%9E%84%E5%92%8C%E7%BB%84%E4%BB%B6%E5%8C%96%E7%9A%84%E6%80%9D%E8%80%83.md)  
 [从0到1实现一个模块间通信的服务组件](https://github.com/Lobster-King/AppArticles/blob/master/Architecture/%E4%BB%8E0%E5%88%B01%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E6%A8%A1%E5%9D%97%E9%97%B4%E9%80%9A%E4%BF%A1%E7%9A%84%E6%9C%8D%E5%8A%A1%E7%BB%84%E4%BB%B6.md)  
+
+
 
 
 ## UINavigationController 全屏 pop  
@@ -43,9 +46,12 @@ github地址：https://github.com/wanggang1128/WGPushControllerKit
 [[iOS]一次立竿见影的首页渲染时间优化](https://www.jianshu.com/p/b073a856e3e7)  
 
 
+
+
 ## iOS数据结构与算法实战  
 [iOS数据结构与算法实战](https://github.com/renmoqiqi/100-Days-Of-iOS-DataStructure-Algorithm)  
 [iOS数据结构](https://github.com/renmoqiqi/100-Days-Of-iOS-DataStructure-Algorithm)  
+
 
 
 
@@ -66,12 +72,15 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [iOS简单直播实现（三：IJKMediaFramework拉流）](https://www.cnblogs.com/fusheng-it/p/5760841.html)  
 
 
+
+
 ## 动画
 [iOS特效之破碎的ViewController](https://www.jianshu.com/p/1f4984c4e653)  
 [iOS特效之仿Mac窗口最小化的神奇效果](https://www.jianshu.com/p/31f6f10ce09a)  
 [仿爱奇艺播放按钮动画](http://www.jianshu.com/p/3546964996ff)  
 [一步一步教你实现iOS音频频谱动画（一）](https://juejin.im/post/5c1bbec66fb9a049cb18b64c)  
 [一步一步教你实现iOS音频频谱动画（二）](https://juejin.im/post/5c26d44ae51d45619a4b8b1e)  
+[iOS音频频谱动画](https://github.com/potato04/AudioSpectrum)  
 
 
 
@@ -82,6 +91,8 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [iOS动画全面解析](https://www.jianshu.com/p/9b87bf479311)  
 
 
+
+
 ## 编解码  
 [iOS-H264 硬解码](https://www.jianshu.com/p/fb78ee430949)  
 [H264基础简介](https://www.jianshu.com/p/8edb448cf22e)  
@@ -90,6 +101,8 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [iOS硬解H.264：-VideoToolboxDemo源码分析](https://www.cnblogs.com/sunminmin/p/4976418.html)  
 [iOS8 H264VideoToolBox硬件编解码](https://www.jianshu.com/p/b42487f60fe6)  
 [iOS图像最佳实践总结](https://www.jianshu.com/p/128e59cb0893)  
+
+
 
 
 ## OpenGL ES  
@@ -121,6 +134,8 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [iOS相册Moment功能的优化方案](https://www.jianshu.com/p/689de3038e99)  
 
 
+
+
 ## 音视频
 [记音频播放的两个错误](https://www.jianshu.com/p/88419481fdfb)  
 [视频播放：内存对齐导致的width不等于linesize和解决](https://www.jianshu.com/p/7c2f61905abf)  
@@ -130,10 +145,14 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [视频库LFLiveKit分析（一）:视频采集](https://www.jianshu.com/p/f270ad35b17a)  
 
 
+
+
 ## 多线程
 [NSOperation并发编程](https://www.jianshu.com/p/ebb3e42049fd)  
 [iOS 多线程：『NSOperation、NSOperationQueue』详尽总结](https://www.jianshu.com/p/4b1d77054b35)  
 [iOS 多线程：『RunLoop』详尽总结](https://www.jianshu.com/p/d260d18dd551)  
+
+
 
 
 ## 网络
