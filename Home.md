@@ -168,3 +168,9 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [iOS如何区分App和SDK内部crash](http://www.cocoachina.com/ios/20190415/26804.html)
 
 [一个轻量级的基于block回调通知的对象KVO扩展](https://github.com/youngsoft/YSObserver)
+
+## 博客简书
+
+[小蠢驴打代码](https://www.jianshu.com/u/eb8d9cad0ff2)
+
+[偶尔登南山](https://www.jianshu.com/u/cdf658b8844c)
