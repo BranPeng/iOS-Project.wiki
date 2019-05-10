@@ -3,7 +3,9 @@
 
 作为5G时代即将火热的音视频方向当然是不能丢的，那么其实在这方面肯定不会是只有什么硬解码、软解码这些！
 
-OpenGL ES/Metal/SpriteKit/GPUImage等框架，内容涉及到底层图形渲染到滤镜处理底层实现。适用于想往音视频、图形图像底层方向发展的学习。 OpenGL ES 覆盖到底层滤镜实现以及常见工作项目场景实现，Metal 涉及到MetalShadingLangurage语言以及Metal案例实现分析。
+OpenGL ES/Metal/SpriteKit/GPUImage等框架，内容涉及到底层图形渲染到滤镜处理底层实现。
+适用于想往音视频、图形图像底层方向发展的学习。 
+OpenGL ES 覆盖到底层滤镜实现以及常见工作项目场景实现，Metal 涉及到MetalShadingLangurage语言以及Metal案例实现分析。
 GPUImage框架包括底层源码分析以及使用。
 ```
 
