@@ -186,3 +186,5 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [小蠢驴打代码](https://www.jianshu.com/u/eb8d9cad0ff2)
 
 [偶尔登南山](https://www.jianshu.com/u/cdf658b8844c)
+
+[欧阳大哥2013](https://www.jianshu.com/u/3c9287519f58)
