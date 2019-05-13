@@ -85,6 +85,11 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [iOS简单直播实现（二：推流）](https://www.cnblogs.com/fusheng-it/p/5760271.html)  
 [iOS简单直播实现（三：IJKMediaFramework拉流）](https://www.cnblogs.com/fusheng-it/p/5760841.html)  
 [GoPlay](https://github.com/dKingbin/GoPlay)  
+[iOS 启动图添加广告动图短视频](https://www.jianshu.com/p/9c8d0e8b8116)  
+[iOS swift 启动页加载广告(图片广告+视频广告)](https://www.cnblogs.com/qqcc1388/p/9894684.html)  
+[iOS仿抖音—上下滑动播放视频](https://www.jianshu.com/p/36a4e57f1a53)  
+[iOS仿抖音—左右滑动切换效果](https://www.jianshu.com/p/9c3670e4a533)  
+[iOS仿抖音—评论视图滑动消失](https://www.jianshu.com/p/8a1f174a91e5)  
 
 
 
@@ -97,6 +102,7 @@ Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoToolbox sup
 [一步一步教你实现iOS音频频谱动画（二）](https://juejin.im/post/5c26d44ae51d45619a4b8b1e)  
 [iOS音频频谱动画](https://github.com/potato04/AudioSpectrum)  
 [类似于qq的果冻效果下拉](https://github.com/cdpenggod/CDPDIYRefresh)  
+[抖音视频加载动画—iOS](https://www.jianshu.com/p/6e7428025813)  
 
 
 
