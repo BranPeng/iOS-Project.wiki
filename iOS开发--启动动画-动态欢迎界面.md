@@ -103,3 +103,6 @@ word_.alpha = 1.0;
 }
 
 ```
+
+
+另一个效果代码：https://github.com/DSPerson/LanuchAdImage
