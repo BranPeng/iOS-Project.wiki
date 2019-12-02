@@ -6,4 +6,4 @@
 
 APP启动时加载的是LaunchImage 这张静态图。现在好多应用启动时都是动态的,并且右上角可选择跳过。
 
-![](https://github.com/BranPeng/iOS-Project/blob/master/demo.gif)
+![](https://github.com/BranPeng/iOS-Project/blob/master/1500636725643072425.gif)
