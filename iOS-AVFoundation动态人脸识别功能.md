@@ -144,3 +144,29 @@ session.commitConfiguration()
     return nil;
 }
 ```
+
+**代理方法**
+
+* 获取到outputSampleBuffer 后进行人脸识别操作。
+
+```
+#pragma mark - AVCaptureVideoDataOutputSampleBufferDelegate
+- (void)captureOutput:(AVCaptureOutput *)captureOutput didOutputSampleBuffer:(CMSampleBufferRef)sampleBuffer fromConnection:(AVCaptureConnection *)connection{
+    if (!self.isDetecting) {
+        self.isDetecting = YES;
+        [connection setVideoOrientation:(AVCaptureVideoOrientation)[[UIApplication sharedApplication] statusBarOrientation]];
+        UIImage *img = [self getFaceImageFromSampleBuffer:sampleBuffer];
+        if (img && self.timeoutTime > 2) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self.session stopRunning];
+                self.isDetecting = NO;
+                self.timeoutTime = 0;
+                [self.scanView startAnimating];
+                [self.viewModel faceScanWithImg:img];
+            });
+        }else{
+            self.isDetecting = NO;
+        }
+    }
+}
+```
